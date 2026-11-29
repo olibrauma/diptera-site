@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diptera Privacy Policy</title>
+<meta name="description" content="What Diptera handles and where it goes.">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header><a class="lang" href="/ja/privacy/" hreflang="ja">日本語</a></header>
+<main>
+<h1 id="diptera-privacy-policy">Diptera Privacy Policy</h1>
+<p>Effective date: YYYY-MM-DD</p>
+<p>Diptera ("the app") sends a smartphone's sensor values through your own SORACOM Arc virtual SIM ("vSIM"). This policy explains what the app handles and where it goes.</p>
+<p>SORACOM is a service of SORACOM, Inc. ("SORACOM"). The app's developer is an individual developer unaffiliated with SORACOM. The app is not provided, approved or endorsed by SORACOM.</p>
+<h2 id="1-the-developer-receives-none-of-your-information">1. The developer receives none of your information</h2>
+<p>The developer runs no servers for the app. The app contains no analytics, advertising or crash reporting. The app communicates only with the SORACOM services you subscribe to, and with Google.</p>
+<h2 id="2-what-is-sent-and-where">2. What is sent, and where</h2>
+<h3 id="sensor-values">Sensor values</h3>
+<p>Only after you start recording, the app sends the items you choose, at the interval you choose.</p>
+<ul>
+<li>Location: latitude, longitude, altitude, speed, bearing, accuracy, and the time of the fix. You choose precise or approximate location through Android's permission</li>
+<li>Acceleration and illuminance</li>
+<li>Battery level, whether it is charging, and battery temperature</li>
+<li>The cellular signal strength level (the app does not read phone numbers or device identifiers)</li>
+<li>The time of sending and the record type</li>
+</ul>
+<p>The destination is SORACOM Unified Endpoint, inside the vSIM tunnel. Where it goes from there (SORACOM Harvest Data, other SORACOM services, your own server, and so on) is set by you in your SORACOM account. Data handled there is subject to that destination's terms.</p>
+<p>You can turn off any item in the app's settings at any time. On Pro, the app can keep sending after you close it; while it does, an Android notification shows that it is sending. Pro's device emulation sends the same values in a commercial data logger's format, and sends no additional information.</p>
+<h3 id="sim-information-and-sim-operations">SIM information and SIM operations</h3>
+<p>For the connected vSIM, the app queries SORACOM Air's metadata service, from inside the vSIM tunnel, for the SIM ID, IMSI, operator ID, name, tags, group, user data and similar information.</p>
+<p>The app changes tags or the group, sets the expiry time, changes termination protection, terminates the SIM, deletes a session, or runs a downlink ping only when you do so on screen. These change the contents of your SORACOM account.</p>
+<h3 id="connectivity-check">Connectivity check</h3>
+<p>To check that the tunnel works, the app sends short packets from inside the tunnel to SORACOM's connectivity check server (pong.soracom.io).</p>
+<h3 id="the-tunnels-endpoint">The tunnel's endpoint</h3>
+<p>The vSIM tunnel connects over WireGuard to the SORACOM Arc server named in the connection configuration. That server can see your device's public IP address.</p>
+<h2 id="3-what-the-app-receives-and-shows">3. What the app receives and shows</h2>
+<p>To let you confirm that your data arrived, the app reads the following from the metadata service and shows it on screen. Both are kept in memory only while shown, and are not stored on the device.</p>
+<ul>
+<li>Data already sent (as stored in SORACOM Harvest Data)</li>
+<li>Session history (connection and disconnection times, IP addresses and similar)</li>
+</ul>
+<h2 id="4-what-is-stored-on-the-device">4. What is stored on the device</h2>
+<ul>
+<li><strong>vSIM</strong>: the connection configuration (including the WireGuard private key), and the SIM ID, IMSI, operator ID and name. On the free plan these are not stored, only kept in memory until you close the app. On Pro they are encrypted with an Android Keystore key that cannot leave the device</li>
+<li><strong>Settings</strong>: the items to send, the interval, the data format, the protocol, and the emulated model</li>
+<li><strong>Trial</strong>: when the free trial started, and whether its end has been notified</li>
+</ul>
+<p>Saved vSIMs are excluded from Android backup and device transfer. Settings and the trial record may be included in Android backup.</p>
+<p>When you copy a value in the app, the clipboard content is marked as sensitive, so that Android does not show it on screen.</p>
+<h2 id="5-how-communication-is-protected">5. How communication is protected</h2>
+<p>From the device to the carrier's network, traffic is encrypted by the WireGuard tunnel. Inside the tunnel, to keep data usage low, traffic to Unified Endpoint and the metadata service is sent unencrypted. Only the app's own traffic goes through the tunnel; other apps' traffic is not affected.</p>
+<h2 id="6-google-services">6. Google services</h2>
+<ul>
+<li><strong>Purchases</strong>: Google Play handles Pro purchases. The app receives only whether you have purchased, and the values needed to verify the purchase. It never receives payment information</li>
+<li><strong>QR code scanning</strong>: vSIM QR codes are read by the Google Play services code scanner (ML Kit). The app holds no camera permission and receives only the scanned text. For diagnostics and usage analytics, ML Kit sends Google information such as the device model, OS version, the app's package name and version, per-installation identifiers, and performance and error data. Google states that it encrypts this traffic with HTTPS and does not transfer it to third parties (<a href="https://developers.google.com/ml-kit/android-data-disclosure">https://developers.google.com/ml-kit/android-data-disclosure</a>)</li>
+</ul>
+<p>Google's Privacy Policy (<a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a>) applies to these.</p>
+<h2 id="7-permissions">7. Permissions</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Permission</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Location (precise, approximate)</td>
+<td>Taking a location fix when you choose to send location</td>
+</tr>
+<tr>
+<td>VPN (VpnService)</td>
+<td>Establishing the vSIM tunnel</td>
+</tr>
+<tr>
+<td>Internet, network state</td>
+<td>Talking to the destinations above, and binding traffic to the tunnel</td>
+</tr>
+<tr>
+<td>Notifications</td>
+<td>On Pro, showing the notification while sending with the app closed</td>
+</tr>
+<tr>
+<td>Foreground service (location)</td>
+<td>On Pro, continuing to send after the app is closed</td>
+</tr>
+<tr>
+<td>Alarms, wake lock</td>
+<td>On Pro, waking the sleeping device at the time to send</td>
+</tr>
+<tr>
+<td>Google Play billing</td>
+<td>Purchasing Pro</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="8-deleting-information">8. Deleting information</h2>
+<ul>
+<li>Deleting a vSIM in the app deletes its connection configuration and SIM information from the device. Uninstalling the app or clearing its data deletes them too</li>
+<li>Data you sent and your SIM settings are in your SORACOM account. To delete them, use the SORACOM User Console or API</li>
+</ul>
+<h2 id="9-children">9. Children</h2>
+<p>The app is not directed at children.</p>
+<h2 id="10-changes">10. Changes</h2>
+<p>When this policy changes, this page is updated and the effective date is revised.</p>
+<h2 id="11-contact">11. Contact</h2>
+<p><a href="mailto:info@olibrauma.com">info@olibrauma.com</a></p>
+</main>
+</body>
+</html>
