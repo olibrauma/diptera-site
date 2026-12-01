@@ -12,10 +12,10 @@
 <main>
 <h1 id="diptera-privacy-policy">Diptera Privacy Policy</h1>
 <p>Effective date: 2026-12-01</p>
-<p>Diptera ("the app") sends a smartphone's sensor values through your own SORACOM Arc virtual SIM ("vSIM"). The app is developed and provided by Olibrauma ("the developer"). This policy explains what the app handles and where it goes.</p>
-<p>SORACOM is a service of SORACOM, Inc. ("SORACOM"). The developer is unaffiliated with SORACOM, and the app is not provided, approved or endorsed by SORACOM.</p>
+<p>Diptera ("the app") sends a smartphone's sensor values through your own Soracom Arc virtual SIM ("vSIM"). The app is developed and provided by Olibrauma ("the developer"). This policy explains what the app handles and where it goes.</p>
+<p>Soracom is a service of Soracom, Inc. ("Soracom"). The developer is unaffiliated with Soracom, and the app is not provided, approved, or endorsed by Soracom.</p>
 <h2 id="1-the-developer-receives-none-of-your-information">1. The developer receives none of your information</h2>
-<p>The developer runs no servers for the app. The app contains no analytics, advertising or crash reporting. The app communicates only with the SORACOM services you subscribe to, and with Google.</p>
+<p>The developer runs no servers for the app. The app contains no analytics, advertising, or crash reporting. The app communicates only with the Soracom services you subscribe to, and with Google.</p>
 <h2 id="2-what-is-sent-and-where">2. What is sent, and where</h2>
 <h3 id="sensor-values">Sensor values</h3>
 <p>Only after you start recording, the app sends the items you choose, at the interval you choose.</p>
@@ -26,24 +26,24 @@
 <li>The cellular signal strength level (the app does not read phone numbers or device identifiers)</li>
 <li>The time of sending and the record type</li>
 </ul>
-<p>The destination is SORACOM Unified Endpoint, inside the vSIM tunnel. Where it goes from there (SORACOM Harvest Data, other SORACOM services, your own server, and so on) is set by you in your SORACOM account. Data handled there is subject to that destination's terms.</p>
+<p>The destination is Soracom Unified Endpoint, inside the vSIM tunnel. Where it goes from there (Soracom Harvest Data, other Soracom services, your own server, and so on) is set by you in your Soracom account. Data handled there is subject to that destination's terms.</p>
 <p>You can turn off any item in the app's settings at any time. On Pro, the app can keep sending after you close it; while it does, an Android notification shows that it is sending. Pro's device emulation sends the same values in a commercial data logger's format, and sends no additional information.</p>
 <h3 id="sim-information-and-sim-operations">SIM information and SIM operations</h3>
-<p>For the connected vSIM, the app queries SORACOM Air's metadata service, from inside the vSIM tunnel, for the SIM ID, IMSI, operator ID, name, tags, group, user data and similar information.</p>
-<p>The app changes tags or the group, sets the expiry time, changes termination protection, terminates the SIM, deletes a session, or runs a downlink ping only when you do so on screen. These change the contents of your SORACOM account.</p>
+<p>For the connected vSIM, the app queries Soracom Air's metadata service, from inside the vSIM tunnel, for the SIM ID, IMSI, operator ID, name, tags, group, user data, and similar information.</p>
+<p>The app changes tags or the group, sets the expiry time, changes termination protection, terminates the SIM, deletes a session, or runs a downlink ping only when you do so on screen. These change the contents of your Soracom account.</p>
 <h3 id="connectivity-check">Connectivity check</h3>
-<p>To check that the tunnel works, the app sends short packets from inside the tunnel to SORACOM's connectivity check server (pong.soracom.io).</p>
+<p>To check that the tunnel works, the app sends short packets from inside the tunnel to Soracom's connectivity check server (pong.soracom.io).</p>
 <h3 id="the-tunnels-endpoint">The tunnel's endpoint</h3>
-<p>The vSIM tunnel connects over WireGuard to the SORACOM Arc server named in the connection configuration. That server can see your device's public IP address.</p>
+<p>The vSIM tunnel connects over WireGuard to the Soracom Arc server named in the connection configuration. That server can see your device's public IP address.</p>
 <h2 id="3-what-the-app-receives-and-shows">3. What the app receives and shows</h2>
 <p>To let you confirm that your data arrived, the app reads the following from the metadata service and shows it on screen. Both are kept in memory only while shown, and are not stored on the device.</p>
 <ul>
-<li>Data already sent (as stored in SORACOM Harvest Data)</li>
-<li>Session history (connection and disconnection times, IP addresses and similar)</li>
+<li>Data already sent (as stored in Soracom Harvest Data)</li>
+<li>Session history (connection and disconnection times, IP addresses, and similar)</li>
 </ul>
 <h2 id="4-what-is-stored-on-the-device">4. What is stored on the device</h2>
 <ul>
-<li><strong>vSIM</strong>: the connection configuration (including the WireGuard private key), and the SIM ID, IMSI, operator ID and name. On the free plan these are not stored, only kept in memory until you close the app. On Pro and during the free trial they are encrypted with an Android Keystore key that cannot leave the device. When the trial ends, saved vSIMs stay on the device, still encrypted, and cannot be used until you upgrade to Pro</li>
+<li><strong>vSIM</strong>: the connection configuration (including the WireGuard private key), and the SIM ID, IMSI, operator ID, and name. On the free plan these are not stored, only kept in memory until you close the app. On Pro and during the free trial they are encrypted with an Android Keystore key that cannot leave the device. When the trial ends, saved vSIMs stay on the device, still encrypted, and cannot be used until you upgrade to Pro</li>
 <li><strong>Settings</strong>: the items to send, the interval, the data format, the protocol, and the emulated model</li>
 <li><strong>Trial</strong>: when the free trial started, and whether its end has been notified</li>
 </ul>
@@ -99,7 +99,7 @@
 <h2 id="8-deleting-information">8. Deleting information</h2>
 <ul>
 <li>Deleting a vSIM in the app deletes its connection configuration and SIM information from the device. Uninstalling the app or clearing its data deletes them too</li>
-<li>Data you sent and your SIM settings are in your SORACOM account. To delete them, use the SORACOM User Console or API</li>
+<li>Data you sent and your SIM settings are in your Soracom account. To delete them, use the Soracom User Console or API</li>
 </ul>
 <h2 id="9-children">9. Children</h2>
 <p>The app is not directed at children.</p>
