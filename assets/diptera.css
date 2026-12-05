@@ -1,0 +1,110 @@
+/* Diptera: light theme, features, use cases, and pricing. Loads after base.css and mock.css. */
+:root{
+  color-scheme:light;
+  --bg:#fff;--fg:#111827;--muted:#4b5563;--line:#e5e7eb;
+  --accent:linear-gradient(135deg,#5bcee5,#5ce5b7);--on-accent:#00363d;
+  --key:#0e7c8c;--btn-outline:#c9d3d6;
+  --header-scrolled:color-mix(in srgb,#f3f5f6 80%,transparent);
+  --promo:linear-gradient(90deg,#ff4d88,#ff6a4c);   /* Pro plan */
+  --surface:#f7f9fa;--surface-hover:#f0f4f5;--line-hover:#d5dde0;
+}
+/* Japanese is a dense script: give running text more line spacing. The phone mock keeps its own (mock.css). */
+body:lang(ja){line-height:1.8}
+
+/* light phone screen */
+.phone{
+  --m-shadow:0 30px 60px rgba(15,40,50,.22);
+  --m-bg:#f3f4fb;--m-fg:#1b1b21;--m-icon:#5e5f66;--m-icon-strong:#3c3d44;
+  --m-date:#39656e;--m-row:#f9f8fd;--m-meta:#5e5f66;
+  --m-fab-bg:#b4251f;--m-fab-fg:#fff;--m-fab-ring:#b4251f;
+}
+
+/* hero */
+.eyebrow{font-weight:700;font-size:clamp(17px,2vw,21px);color:var(--muted);margin:0 0 6px}
+h1 .accent{background:var(--accent);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead:lang(ja){line-height:1.8}
+.byline{margin:16px 0 0;font-size:12.5px;line-height:1.6;color:var(--muted)}
+.btn{height:56px;font-size:16px;line-height:24px;letter-spacing:.15px}
+.btn-primary:hover{box-shadow:0 1px 3px rgba(0,0,0,.4),0 4px 12px rgba(91,206,229,.25)}
+.btn .icon-play{width:20px;height:20px}
+
+/* section titles */
+.section-title{font-size:28px;line-height:36px;font-weight:800;margin:0 0 32px;text-align:center}
+.section-title:lang(ja){line-height:40px}
+
+/* features: two-column icon list right under the hero */
+.features{margin-top:120px}
+.feature-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px;max-width:860px;margin:0 auto}
+.feature{display:flex;gap:16px;align-items:center;text-align:left}
+.feature-icon{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,rgba(91,206,229,.18),rgba(92,229,183,.18))}
+.feature-icon svg{width:24px;height:24px;fill:var(--key)}
+.feature b{display:block;font-size:16px;line-height:24px;font-weight:700;color:var(--fg)}
+.feature-note{display:block;font-size:14px;line-height:22px;color:var(--muted)}
+.feature-note:lang(ja){line-height:24px}
+.feature-note a{color:var(--key);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+
+/* use cases: the shared cards, labelled with the stage they serve */
+.use-cases{margin-top:120px}
+.use-cases .cards{margin-top:0}
+.card{background:var(--surface)}
+.card:hover{background:var(--surface-hover);border-color:var(--line-hover)}
+.card b{word-break:auto-phrase;text-wrap:balance}
+.card b:lang(ja){font-size:18px;line-height:1.5;letter-spacing:-.01em;font-feature-settings:"palt"}
+.card p:lang(ja){line-height:1.8}
+.card-label{display:flex;align-items:center;gap:8px;margin-bottom:16px;color:var(--key);font-size:14px;line-height:20px;font-weight:700;letter-spacing:.02em}
+.card-label:lang(ja){line-height:24px}
+.card-label .card-icon{flex:none;margin:0}
+
+/* pricing: Free outlined, Pro with the promo gradient, the trial as an unframed row */
+.pricing{width:100%;max-width:720px;margin:120px auto 0;scroll-margin-top:96px;text-align:center}
+.pricing .section-title{margin-bottom:8px}
+.pricing .intro{color:var(--muted);font-size:14px;line-height:20px;margin:0 0 40px;text-wrap:balance}
+.pricing .intro:lang(ja){line-height:24px}
+.plan-grid{display:grid;grid-template-columns:repeat(2,minmax(0,300px));gap:20px;justify-content:center;align-items:stretch}
+.plan{position:relative;display:flex;flex-direction:column;border-radius:24px;padding:28px 24px 24px;text-align:center;background:#fff;transition:transform .2s var(--ease),border-color .2s var(--ease),box-shadow .2s var(--ease)}
+.plan:hover{transform:translateY(-2px)}
+.plan-free{border:1px solid var(--line)}
+.plan-free:hover{border-color:var(--line-hover)}
+.plan-pro{border:2px solid transparent;background:linear-gradient(#fff,#fff) padding-box,var(--promo) border-box}
+.plan-pro:hover{box-shadow:0 0 0 4px rgba(255,90,110,.10),0 6px 24px rgba(255,77,136,.22),0 2px 8px rgba(255,106,76,.18)}
+.plan h3{margin:0;font-size:22px;line-height:32px;font-weight:800;color:var(--key)}
+.plan-pro h3{background:var(--promo);-webkit-background-clip:text;background-clip:text;color:transparent}
+.price{margin:12px 0 0;font-size:44px;line-height:52px;font-weight:800;letter-spacing:-.01em}
+.price small{display:block;font-size:12px;line-height:20px;font-weight:400;color:var(--muted);letter-spacing:0}
+.badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);height:28px;padding:0 14px;border-radius:999px;font-size:13px;line-height:28px;font-weight:700;white-space:nowrap;background:var(--promo);color:#fff}
+.plan ul{list-style:none;margin:24px 0 0;padding:0;text-align:left}
+.plan li{display:flex;gap:16px;align-items:center;min-height:60px;margin-top:12px;font-size:14px;line-height:20px}
+.plan li:lang(ja){line-height:24px}
+.plan li svg{flex:none;width:24px;height:24px;fill:var(--key)}
+.plan li b{display:block;font-weight:700}
+.trial{display:flex;gap:16px;align-items:center;max-width:720px;margin:28px auto 0;padding:8px 4px 0;text-align:left;font-size:14px;line-height:20px}
+.trial:lang(ja){line-height:24px}
+.trial>svg{flex:none;width:36px;height:36px;fill:var(--key)}
+.trial>div{flex:1;min-width:0}
+.trial-title{display:block;font-size:18px;line-height:28px;font-weight:800;margin:0 0 4px;color:var(--fg)}
+.trial-note{display:block;color:var(--muted)}
+.trial .btn{flex:none;margin:0;height:48px;padding:0 20px;white-space:nowrap}
+
+/* footer: links and copyright, then the legal notes */
+footer{flex-direction:column}
+.footer-row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.footer-row nav{display:flex;gap:18px}
+footer .legal{font-size:12px;line-height:1.6;width:100%;margin:0}
+footer .legal:lang(ja){line-height:1.8}
+
+@media (min-width:701px){.trial-note{white-space:nowrap}}
+@media (max-width:860px){
+  .features,.use-cases{margin-top:88px}
+  .feature-list{grid-template-columns:minmax(0,1fr);gap:20px;max-width:440px}
+}
+@media (max-width:700px){
+  .plan-grid{grid-template-columns:minmax(0,340px)}
+  .plan-pro{margin-top:12px}
+  .trial{flex-wrap:wrap;max-width:340px}
+  .trial .btn{width:100%;justify-content:center}
+}
+@media (max-width:640px){.pricing{margin-top:88px}}
+@media (prefers-reduced-motion:reduce){
+  .plan{transition:none}
+  .plan:hover{transform:none}
+}
