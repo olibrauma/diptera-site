@@ -1,0 +1,8 @@
+// Cloudflare Workers Builds config. The site is static: every file in the repository root is served as is.
+{
+  "name": "diptera-site",
+  "compatibility_date": "2026-12-05",
+  "assets": { "directory": "." },
+  // Branch builds run `wrangler preview`, which requires this block. It may stay empty.
+  "previews": {}
+}
